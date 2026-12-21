@@ -1,0 +1,39 @@
+# rasi-web
+
+Read a Thai horoscope chart (ผังดวง) from a photo, entirely in the browser: no server, no upload.
+
+- Drop a page or a single chart; a page detector finds the charts, a glyph detector reads the Thai digits
+  (๑-๙ ๐ and ล), geometry turns each glyph into a zodiac sign, and the page draws a zodiac wheel.
+- Give a date and time (Thai time) and the outer ring shows the real sidereal (Lahiri) positions to compare.
+- It reads where the glyphs are. It does not predict anything.
+
+## Run
+
+Any static file server, served over HTTPS or on localhost (WebGPU and the model cache need a secure context):
+
+```
+python3 -m http.server 8971 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:8971/. The models go in `models/` (see `models/README.md`).
+
+URL flags: `?ep=wasm` (no WebGPU), `?fp32` (full-precision models), `?model=yolox|yolo11`.
+
+## How it works
+
+| part | what |
+|---|---|
+| `app.js` | letterbox + ONNX inference (onnxruntime-web, WebGPU then wasm), NMS, chart geometry, sign decoding, wheel drawing |
+| ephemeris | astronomy-engine positions, minus Lahiri ayanamsa (mean + IAU1980 nutation); matches Swiss Ephemeris to under 0.001 degrees on the test dates |
+| models | YOLOX-s page detector (1024 input) and glyph detector (640 input), fp16 ONNX, cached in the browser (Cache API) |
+
+## Third-party
+
+- onnxruntime-web (MIT, Microsoft): `vendor/ort*`
+- astronomy-engine (MIT, Don Cross): `vendor/astronomy.browser.min.js`
+- Samples: `samples/demo-person.jpg` is drawn by us from real 2000-01-01 12:00 Bangkok positions. The two chart crops
+  come from a Thai astrology textbook printed in 1963 (พ.ศ. 2506), cut to the chart circle only.
+
+## License
+
+MIT for the code in this repo (see LICENSE). Third-party files keep their own licenses.

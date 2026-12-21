@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>อ่านผังดวงจากรูป · rasi</title>
+<style>
+  :root { --ink:#1f2328; --soft:#57606a; --line:#d0d7de; --bg:#f6f8fa; --card:#fff; --acc:#e8590c; --blue:#1971c2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Sukhumvit Set", Thonburi, system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { border-bottom:1px solid var(--line); background:var(--card); }
+  .col { max-width:1200px; margin:0 auto; padding:0 24px; }
+  header .col { display:flex; align-items:baseline; gap:16px; height:64px; }
+  header h1 { font-size:22px; margin:0; font-weight:600; }
+  header p { margin:0; color:var(--soft); font-size:14px; }
+  main { padding-top:24px; padding-bottom:48px; }
+  #drop { border:2px dashed var(--line); border-radius:12px; background:var(--card); padding:40px 24px; text-align:center;
+          cursor:pointer; transition:border-color .15s, background .15s; }
+  #drop.over { border-color:var(--acc); background:#fff4e6; }
+  #drop b { font-size:20px; display:block; margin-bottom:6px; }
+  #drop span { color:var(--soft); font-size:14px; }
+  .opts { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:16px 0 0; font-size:15px; }
+  .opts label { display:flex; gap:8px; align-items:center; }
+  input[type=text], select { font:inherit; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  input[type=text] { width:200px; }
+  button { font:inherit; height:40px; padding:0 16px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  button:disabled { cursor:not-allowed; opacity:.5; }
+  .hint { color:var(--soft); font-size:13px; }
+  #status { margin:20px 0 0; font-size:15px; color:var(--soft); min-height:22px; }
+  #status.err { color:#c92a2a; }
+  .page { margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .page img { max-width:100%; display:block; margin:8px auto 0; border-radius:6px; }
+  .chart { margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .chart h2 { margin:0 0 4px; font-size:20px; font-weight:600; }
+  .chart .meta { color:var(--soft); font-size:14px; margin-bottom:16px; }
+  .two { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap:20px; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0,1fr); } }
+  .two img, .two svg { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .cap { font-size:13px; color:var(--soft); margin:6px 0 0; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; font-size:15px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 12px; }
+  th { background:#eaeef2; font-weight:600; }
+  tr:nth-child(even) td { background:#f6f8fa; }
+  .ok { color:#2b8a3e; font-weight:600; } .no { color:#c92a2a; font-weight:600; }
+  .warn { background:#fff4e6; border:1px solid #ffc078; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  .dl { display:flex; gap:8px; margin-top:12px; }
+  .samples { margin:16px 0 0; }
+  .samples h3 { font-size:15px; font-weight:600; margin:0 0 8px; }
+  .srow { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  @media (max-width: 640px) { .srow { grid-template-columns:minmax(0,1fr); } }
+  .sample { display:flex; gap:12px; align-items:center; text-align:left; height:auto; padding:10px; border:1px solid var(--line);
+            border-radius:10px; background:var(--card); cursor:pointer; font:inherit; color:inherit; }
+  .sample:hover { border-color:var(--acc); background:#fff8f2; }
+  .sample img { width:64px; height:64px; object-fit:cover; border-radius:6px; border:1px solid var(--line); flex:none; }
+  .sample b { display:block; font-size:15px; font-weight:600; }
+  .sample span { display:block; font-size:13px; color:var(--soft); }
+  footer { color:var(--soft); font-size:13px; padding:24px 0 40px; border-top:1px solid var(--line); }
+  a { color:var(--blue); }
+</style>
+</head>
+<body>
+<header><div class="col"><h1>อ่านผังดวงจากรูป</h1><p>ลากรูปหน้าหนังสือหรือรูปผังดวงมาวาง แล้วได้ราศีของดาวทุกดวงพร้อมวงล้อราศีจักร</p></div></header>
+<main class="col">
+  <div id="drop" tabindex="0" role="button" aria-label="เลือกรูป">
+    <b>ลากรูปมาวางตรงนี้</b>
+    <span>หรือคลิกเพื่อเลือกไฟล์ · วางจากคลิปบอร์ด (⌘V) ก็ได้ · JPG / PNG</span>
+    <input id="file" type="file" accept="image/*" hidden>
+  </div>
+  <div class="samples">
+    <h3>ยังไม่มีรูป? ลองกดตัวอย่าง</h3>
+    <div class="srow">
+      <button class="sample" data-src="samples/demo-person.jpg" data-when="2000-01-01 12:00" data-mode="chart">
+        <img src="samples/thumb-demo.jpg" alt=""><div><b>คนตัวอย่าง</b><span>ผังที่วาดจากดาวจริง 1 ม.ค. 2000 เที่ยง กรุงเทพฯ</span></div></button>
+      <button class="sample" data-src="samples/p-12-1.jpg" data-mode="chart">
+        <img src="samples/thumb-p12-1.jpg" alt=""><div><b>ผังลายมือจากตำรา</b><span>ผังเดี่ยว ครอปจากตำราพิมพ์ปี 2506</span></div></button>
+      <button class="sample" data-src="samples/p-51-2.jpg" data-mode="chart">
+        <img src="samples/thumb-p51-2.jpg" alt=""><div><b>ผังนวางศ์</b><span>ผังเดี่ยว ครอปจากตำราเล่มเดียวกัน</span></div></button>
+    </div>
+  </div>
+  <div class="opts">
+    <label>วันเวลาเกิด <input id="when" type="text" placeholder="1963-08-15 09:30"></label>
+    <label>รูปนี้เป็น
+      <select id="mode">
+        <option value="auto">หาเอง (หน้าหนังสือ หรือผังเดี่ยว)</option>
+        <option value="page">หน้าหนังสือ มีหลายผังได้</option>
+        <option value="chart">ผังดวงผังเดียว ครอปมาแล้ว</option>
+      </select>
+    </label>
+    <button id="again" disabled>อ่านใหม่</button>
+  </div>
+  <p class="hint">ใส่วันเวลา (เวลาไทย) ด้วย จะได้ขีดตำแหน่งดาวจริง (sidereal Lahiri) ที่วงนอก ไว้เทียบกับที่ผังเขียน ไม่ใส่ก็ได้</p>
+  <div id="status" aria-live="polite"></div>
+  <div id="out"></div>
+  <footer>โมเดล YOLO สองตัว (ตัวแรกหาผังในหน้า ตัวที่สองอ่านเลขไทยในผัง) อ่านจากภาพเท่านั้น ไม่ได้ทำนายดวง
+    · ผังไทย: เมษอยู่กลางด้านบน แล้วนับทวนเข็มนาฬิกา · ๑ อาทิตย์ ๒ จันทร์ ๓ อังคาร ๔ พุธ ๕ พฤหัส ๖ ศุกร์ ๗ เสาร์ ๘ ราหู ๙ เกตุ ๐ มฤตยู ล ลัคนา
+    · ทุกอย่างรันในเบราว์เซอร์นี้ รูปไม่ถูกส่งออกไปไหน · ครั้งแรกโหลดโมเดล ~38 MB แล้วเก็บไว้ในเครื่อง</footer>
+</main>
+<script src="vendor/ort.min.js"></script>
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="app.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const drop = $('#drop'), file = $('#file'), out = $('#out'), status = $('#status');
+let last = null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+drop.onclick = () => file.click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } };
+file.onchange = () => file.files[0] && go(file.files[0]);
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; f && go(f); });
+document.addEventListener('paste', e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); f && go(f); });
+document.querySelectorAll('.sample').forEach(b => b.onclick = async () => {
+  $('#when').value = b.dataset.when; $('#mode').value = b.dataset.mode;
+  status.className = ''; status.textContent = 'โหลดรูปตัวอย่าง …';
+  const blob = await (await fetch(b.dataset.src)).blob();
+  go(new File([blob], b.dataset.src.split('/').pop(), {type: blob.type}));
+});
+$('#again').onclick = () => last && go(last);
+
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+}
+
+async function go(f) {
+  last = f; $('#again').disabled = false;
+  status.className = ''; status.textContent = `กำลังอ่าน ${f.name} …`; out.innerHTML = '';
+  let r;
+  try {
+    const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+    r = await rasi.run(img, $('#when').value.trim(), $('#mode').value, s => status.textContent = s + ' …');
+  } catch (e) { status.className = 'err'; status.textContent = 'อ่านไม่สำเร็จ: ' + (e.message || e); return; }
+  if (r.error) { status.className = 'err'; status.textContent = r.error; return; }
+  const n = r.charts.length;
+  status.textContent = r.used === 'page'
+    ? `เจอ ${n} ผังในหน้านี้${r.rejected ? ` · ตัดวงกลมที่ไม่ใช่ผังออก ${r.rejected} วง` : ''} · ${r.ms} ms · ${rasi.backend()}`
+    : `ไม่เจอผังในหน้า เลยอ่านทั้งรูปเป็นผังเดียว · ${r.ms} ms · ${rasi.backend()}`;
+  let h = '';
+  if (r.page) h += `<div class="page"><b>หน้าที่ส่งมา</b> <span class="hint">กรอบส้ม = ผังที่หาเจอ</span><img src="${r.page}" alt="หน้าที่ส่งมาพร้อมกรอบผัง"></div>`;
+  r.charts.forEach((c, i) => {
+    const signs = c.signs.map(s => `<tr><td>${esc(s.sign)}</td><td>${s.glyphs.map(g => `${esc(g.g)} ${esc(g.name)}`).join(' · ')}</td></tr>`).join('');
+    const eph = c.ephemeris ? `<table><tr><th>ดาว</th><th>ฟ้าจริง (Lahiri)</th><th>ผังเขียน</th><th></th></tr>` +
+      c.ephemeris.map(e => `<tr><td>${esc(e.glyph)} ${esc(e.name)}</td><td>${esc(e.real)}</td><td>${esc(e.chart ?? '-')}</td><td class="${e.same?'ok':'no'}">${e.same?'ราศีตรง':'ต่างราศี'}</td></tr>`).join('') +
+      `</table><p class="cap">ตรงกัน ${c.agree[0]}/${c.agree[1]} ราศี · ตำราเก่าคำนวณด้วยสุริยยาตร์ บางดาว (เช่นพุธ) จึงอาจต่างจากฟ้าจริง</p>` : '';
+    const warn = c.is_chart ? '' : `<div class="warn">ไม่แน่ใจว่าเป็นผังดวง: หาช่องกลางไม่เจอ (ความมั่นใจ ${c.centre_conf}) หรือเจอตัวเลขน้อยกว่า 3 ตัว ผลด้านล่างอาจผิด</div>`;
+    h += `<section class="chart"><h2>ผังที่ ${c.n} · ${esc(c.kind_th)}</h2>
+      <div class="meta">อ่านได้ ${c.glyphs.length} ตัว${c.centre ? ` · เลขกลางผัง ${esc(c.centre)}` : ''}${c.conf ? ` · ความมั่นใจว่าเป็นผัง ${c.conf}` : ''}</div>${warn}
+      <div class="two"><div><img src="${c.crop}" alt="ผังที่ ${c.n} พร้อมกรอบตัวเลขที่อ่านได้"><p class="cap">กรอบฟ้า = ช่องกลาง · กรอบส้ม = ตัวเลขที่อ่านได้กับความมั่นใจ</p></div>
+      <div>${c.svg}<p class="cap">วงใน = อ่านจากผัง${c.ephemeris ? ' · ขีดวงนอก = ตำแหน่งจริงรายองศา' : ''}</p></div></div>
+      <table><tr><th>ราศี</th><th>ดาว</th></tr>${signs || '<tr><td colspan="2">ไม่พบตัวเลข</td></tr>'}</table>${eph}
+      <div class="dl"><button data-i="${i}" data-k="svg">โหลดวงล้อ SVG</button><button data-i="${i}" data-k="json">โหลดผล JSON</button></div></section>`;
+  });
+  out.innerHTML = h;
+  out.querySelectorAll('.dl button').forEach(b => b.onclick = () => {
+    const c = r.charts[+b.dataset.i];
+    if (b.dataset.k === 'svg') download(`chart-${c.n}.svg`, c.svg, 'image/svg+xml');
+    else { const {crop, svg, ...rest} = c; download(`chart-${c.n}.json`, JSON.stringify(rest, null, 1), 'application/json'); }
+  });
+}
+</script>
+</body>
+</html>
