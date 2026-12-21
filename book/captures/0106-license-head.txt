@@ -1,0 +1,12 @@
+$ head -3 LICENSE; rg -n 'AGPL|License' README.md models/README.md
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+models/README.md:3:Released under AGPL-3.0 only, like the rest of this repo.
+models/README.md:10:- Architecture: Ultralytics YOLO11s (AGPL-3.0). Weights trained by us on synthetic charts (generated pages + a bank of
+models/README.md:13:- Only AGPL-3.0 models are published here. `?model=yolox` loads YOLOX-s models (`yolox-page*.onnx`, `yolox-glyph*.onnx`)
+README.md:29:Then open http://127.0.0.1:8971/. Models are in `models/` (AGPL-3.0, see `models/README.md`).
+README.md:48:## License
+README.md:50:GNU Affero General Public License v3.0 (AGPL-3.0) for the code in this repo, see LICENSE. If you run a modified
+README.md:54:The trained models in `models/` are released under AGPL-3.0 only.
+(exit 0 · 0.1 s)

@@ -1,0 +1,5 @@
+$ python3 -m http.server 8977 --bind 127.0.0.1 >/dev/null 2>&1 & S=$!; until curl -s -o /dev/null 127.0.0.1:8977/; do :; done; for p in '' models/glyph.fp16.onnx vendor/ort.min.js; do curl -s -o /dev/null -w "%{http_code} %{size_download} /$p\n" http://127.0.0.1:8977/$p; done; kill $S
+200 15247 /
+200 18984935 /models/glyph.fp16.onnx
+200 371810 /vendor/ort.min.js
+(exit 0 · 0.3 s)

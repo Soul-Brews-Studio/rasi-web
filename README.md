@@ -2,6 +2,8 @@
 
 **Demo: https://soul-brews-studio.github.io/rasi-web/** (WebGPU, falls back to WebAssembly)
 
+**Book (Thai): https://soul-brews-studio.github.io/rasi-web/book/**: what it is, how it works, why it is open source, licence and credits. Written by an AI (ocr Oracle); source in `book/`.
+
 ![rasi-web reading a handwritten chart from a 1963 textbook: detected glyphs with confidence, the zodiac wheel, and the sign table](docs/demo.jpg)
 
 Many charts on one page: the page detector finds each chart, then each one is read on its own
@@ -35,8 +37,8 @@ URL flags: `?ep=wasm` (no WebGPU), `?fp32` (full-precision models), `?model=yolo
 | part | what |
 |---|---|
 | `app.js` | letterbox + ONNX inference (onnxruntime-web, WebGPU then wasm), NMS, chart geometry, sign decoding, wheel drawing |
-| ephemeris | astronomy-engine positions, minus Lahiri ayanamsa (mean + IAU1980 nutation); matches Swiss Ephemeris to under 0.001 degrees on the test dates |
-| models | YOLOX-s page detector (1024 input) and glyph detector (640 input), fp16 ONNX, cached in the browser (Cache API) |
+| ephemeris | astronomy-engine positions, minus Lahiri ayanamsa (mean + nutation); within 0.003 degrees of Swiss Ephemeris on three test dates (book chapter 7) |
+| models | Ultralytics YOLO11s page detector (1024 input) and glyph detector (640 input), fp16 ONNX, cached in the browser (Cache API) |
 
 ## Third-party
 

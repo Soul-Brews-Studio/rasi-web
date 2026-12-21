@@ -1,0 +1,10 @@
+$ git log --reverse --format='%h %ad %s' --date=format:'%Y-%m-%d %H:%M' origin/main
+063a897 2026-12-21 13:27 feat: static rasi chart reader (browser-only, onnxruntime-web + astronomy-engine)
+b49ea02 2026-12-21 13:40 docs: license the code under AGPL-3.0; models stay private, AGPL-only when released (#1)
+c39d904 2026-12-21 14:20 Demo: YOLO11 models (AGPL), crop samples, credits (#2)
+c617667 2026-12-21 14:22 docs: credit the person who shared the 2506 book scan (#3)
+895abc3 2026-12-21 14:28 docs(models): only AGPL-3.0 models are published in this repo (#4)
+d1f2421 2026-12-21 14:29 chore: .nojekyll so GitHub Pages serves the static files as-is (#5)
+8228194 2026-12-21 14:30 docs: demo link and screenshot in the README (#6)
+1227520 2026-12-21 14:34 docs: multi-chart demo (README image + a 4th sample button) (#7)
+(exit 0 · 0.0 s)

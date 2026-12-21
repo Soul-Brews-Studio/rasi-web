@@ -1,0 +1,12 @@
+$ git ls-files | sed 's#/.*##' | sort | uniq -c
+   1 .gitignore
+   1 .nojekyll
+   1 app.js
+   2 docs
+   1 index.html
+   1 LICENSE
+   5 models
+   1 README.md
+   9 samples
+   9 vendor
+(exit 0 · 0.1 s)

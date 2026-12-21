@@ -1,0 +1,8 @@
+$ for p in '' app.js models/page.fp16.onnx models/glyph.fp16.onnx vendor/ort-wasm-simd-threaded.jsep.wasm models/yolox-page.fp16.onnx; do curl -s -o /dev/null -w "%{http_code} %{size_download} /rasi-web/$p\n" https://soul-brews-studio.github.io/rasi-web/$p; done
+200 15247 /rasi-web/
+200 19100 /rasi-web/app.js
+200 19107357 /rasi-web/models/page.fp16.onnx
+200 18984935 /rasi-web/models/glyph.fp16.onnx
+200 29520971 /rasi-web/vendor/ort-wasm-simd-threaded.jsep.wasm
+404 9379 /rasi-web/models/yolox-page.fp16.onnx
+(exit 0 · 11.4 s)

@@ -1,0 +1,13 @@
+$ node book/tools/run-app.mjs positions '2000-01-01 12:00'
+2000-01-01 12:00 Bangkok, sidereal Lahiri
+๑ อาทิตย์    256.218°  sign 8
+๒ จันทร์     195.958°  sign 6
+๓ อังคาร     303.884°  sign 10
+๔ พุธ        247.582°  sign 8
+๕ พฤหัสบดี     1.389°  sign 0
+๖ ศุกร์      217.359°  sign 7
+๗ เสาร์       16.549°  sign 0
+๐ มฤตยู      290.938°  sign 9
+๘ ราหู       101.203°  sign 3
+ล ลัคนา      343.053°  sign 11
+(exit 0 · 0.2 s)

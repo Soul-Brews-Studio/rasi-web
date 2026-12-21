@@ -1,0 +1,28 @@
+$ ls -l models vendor samples | awk 'NF>=9{print $5, $9} /:$/{print}'
+models:
+18984935 glyph.fp16.onnx
+37945269 glyph.onnx
+19107357 page.fp16.onnx
+38190484 page.onnx
+873 README.md
+samples:
+43931 demo-person.jpg
+323 make-multi-page.py
+150018 multi-page.jpg
+54424 p-12-1.jpg
+61510 p-51-2.jpg
+5052 thumb-demo.jpg
+4253 thumb-multi.jpg
+8208 thumb-p12-1.jpg
+8740 thumb-p51-2.jpg
+vendor:
+116424 astronomy.browser.min.js
+53457 ort-wasm-simd-threaded.asyncify.mjs
+28747738 ort-wasm-simd-threaded.asyncify.wasm
+47250 ort-wasm-simd-threaded.jsep.mjs
+29520971 ort-wasm-simd-threaded.jsep.wasm
+24738 ort-wasm-simd-threaded.mjs
+14848852 ort-wasm-simd-threaded.wasm
+371810 ort.min.js
+53796 ort.wasm.min.js
+(exit 0 · 0.0 s)

@@ -1,0 +1,6 @@
+$ wc -l app.js index.html samples/make-multi-page.py
+     299 app.js
+     171 index.html
+       6 samples/make-multi-page.py
+     476 total
+(exit 0 · 0.0 s)

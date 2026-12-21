@@ -1,0 +1,53 @@
+# GitHub Pages: the app at /rasi-web/ (static files as they are in the repo) and the doc book at /rasi-web/book/
+# (Docusaurus build of book/site, baseUrl /rasi-web/book/).
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deploy at a time; a newer push waits instead of cancelling the running deploy
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: book/site/package-lock.json
+      - name: Build the book
+        working-directory: book/site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Assemble the site (app at the root, book under /book)
+        run: |
+          mkdir -p _site
+          cp -R index.html app.js vendor models samples docs LICENSE README.md .nojekyll _site/
+          cp -R book/site/build _site/book
+          du -sh _site _site/book
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

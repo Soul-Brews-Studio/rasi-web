@@ -1,0 +1,20 @@
+$ uv run --quiet --with onnx python -I book/tools/onnx-info.py models/page.fp16.onnx models/glyph.fp16.onnx
+models/page.fp16.onnx
+  input  images 1x3x1024x1024 FLOAT
+  output output0 1x5x21504 FLOAT
+  opset  17 | nodes 326
+  description Ultralytics YOLO11s model trained on data/page.yaml
+  license     AGPL-3.0 License (https://ultralytics.com/license)
+  version     8.4.251
+  imgsz       [1024, 1024]
+  names       {0: 'chart'}
+models/glyph.fp16.onnx
+  input  images 1x3x640x640 FLOAT
+  output output0 1x16x8400 FLOAT
+  opset  17 | nodes 326
+  description Ultralytics YOLO11s model trained on foldF.yaml
+  license     AGPL-3.0 License (https://ultralytics.com/license)
+  version     8.4.251
+  imgsz       [640, 640]
+  names       {0: '๐', 1: '๑', 2: '๒', 3: '๓', 4: '๔', 5: '๕', 6: '๖', 7: '๗', 8: '๘', 9: '๙', 10: 'ล', 11: 'center'}
+(exit 0 · 0.3 s)

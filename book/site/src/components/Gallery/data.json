@@ -1,0 +1,189 @@
+[
+ {
+  "chapter": "01",
+  "title": "บทที่ 1: ลองอ่านผังแรก",
+  "to": "/try-it",
+  "items": [
+   {
+    "src": "gallery/01-g01-first-read.jpg",
+    "big": "gallery/big/01-g01-first-read.jpg",
+    "cap": "การ์ดสรุปผลลองจริง: กดคนตัวอย่างบนเว็บจริง อ่านผังเดียว 32 ms ได้ตัวเลข 11 ตัว ราศีตรงกับฟ้าจริง 10/10"
+   },
+   {
+    "src": "gallery/01-s01-home.jpg",
+    "big": "gallery/big/01-s01-home.jpg",
+    "cap": "หน้าแรกของ rasi-web: ช่องลากรูปมาวาง ปุ่มตัวอย่างสี่ปุ่ม ช่องวันเวลาเกิด และตัวเลือกประเภทรูป"
+   },
+   {
+    "src": "gallery/01-s02-demo-result.jpg",
+    "big": "gallery/big/01-s02-demo-result.jpg",
+    "cap": "ผลการอ่านคนตัวอย่าง: ภาพครอปที่มีกรอบ วงล้อราศีจักรที่ขีดตำแหน่งจริงที่วงนอก และตารางราศี"
+   }
+  ]
+ },
+ {
+  "chapter": "02",
+  "title": "บทที่ 2: อ่านผลให้เป็น",
+  "to": "/reading-results",
+  "items": [
+   {
+    "src": "gallery/02-g02-reading.jpg",
+    "big": "gallery/big/02-g02-reading.jpg",
+    "cap": "ขั้นตอนของผลหนึ่งผัง อ่านจากซ้ายไปขวา: ภาพครอป วงล้อ ตารางราศี เทียบฟ้าจริง และโหลดผล"
+   },
+   {
+    "src": "gallery/02-s03-demo-tables.jpg",
+    "big": "gallery/big/02-s03-demo-tables.jpg",
+    "cap": "ท้ายผลของคนตัวอย่าง: ตารางราศี ตารางเทียบฟ้าจริงที่ทุกแถวขึ้นราศีตรง บรรทัดตรงกัน 10/10 และปุ่มโหลด"
+   },
+   {
+    "src": "gallery/02-s04-p12-chart.jpg",
+    "big": "gallery/big/02-s04-p12-chart.jpg",
+    "cap": "ผังราศีลายมือจากตำรา: กรอบส้มบนเลขที่อ่านได้ วงล้อ และตารางราศี อ่านได้ 11 ตัวใน 38 ms"
+   },
+   {
+    "src": "gallery/02-s05-p51-navamsa.jpg",
+    "big": "gallery/big/02-s05-p51-navamsa.jpg",
+    "cap": "ผังนวางศ์จากตำรา: เลขกลางผังคือ ๒ ซึ่งบอกชนิดผัง อ่านได้ 12 ตัวใน 44 ms"
+   },
+   {
+    "src": "gallery/02-s06-multi-page.jpg",
+    "big": "gallery/big/02-s06-multi-page.jpg",
+    "cap": "หน้าที่มีสามผัง กรอบส้มบนหน้าบอกผังที่หาเจอ ตามด้วยกล่องผลของแต่ละผัง ใช้เวลา 140 ms"
+   },
+   {
+    "src": "gallery/02-s07-phone.jpg",
+    "big": "gallery/big/02-s07-phone.jpg",
+    "cap": "ผังเดียวกันบนหน้าจอโทรศัพท์: ภาพครอปอยู่บน วงล้ออยู่ล่าง เรียงเป็นคอลัมน์เดียว"
+   }
+  ]
+ },
+ {
+  "chapter": "03",
+  "title": "บทที่ 3: แอปที่ไม่มีเซิร์ฟเวอร์",
+  "to": "/architecture",
+  "items": [
+   {
+    "src": "gallery/03-g03b-repo.jpg",
+    "big": "gallery/big/03-g03b-repo.jpg",
+    "cap": "ทั้งแอปคือไฟล์นิ่ง app.js 299 บรรทัด index.html 171 บรรทัด โมเดล ONNX 4 ไฟล์ และไม่มีบรรทัดโค้ดเซิร์ฟเวอร์"
+   },
+   {
+    "src": "gallery/03-g03-pipeline.jpg",
+    "big": "gallery/big/03-g03-pipeline.jpg",
+    "cap": "รูปหนึ่งรูปผ่านอะไรบ้างใน app.js: หาผัง ครอป อ่านเลข เป็นราศี วาด และถ้าไม่เจอผังก็อ่านทั้งรูปด้วย padSquare"
+   }
+  ]
+ },
+ {
+  "chapter": "04",
+  "title": "บทที่ 4: โมเดลสองตัว",
+  "to": "/two-models",
+  "items": [
+   {
+    "src": "gallery/04-g04-models.jpg",
+    "big": "gallery/big/04-g04-models.jpg",
+    "cap": "การ์ดสรุปโมเดลสองตัว ตัวหาผังในหน้า และตัวอ่านตัวเลขในผังเดียว"
+   }
+  ]
+ },
+ {
+  "chapter": "05",
+  "title": "บทที่ 5: letterbox, NMS และการถอดผล",
+  "to": "/letterbox-nms",
+  "items": [
+   {
+    "src": "gallery/05-g05-thresholds.jpg",
+    "big": "gallery/big/05-g05-thresholds.jpg",
+    "cap": "เกณฑ์ที่ใช้ในแต่ละขั้น ค่า conf และ IoU ของโมเดลหาผังกับโมเดลอ่านตัวเลข"
+   }
+  ]
+ },
+ {
+  "chapter": "06",
+  "title": "บทที่ 6: จากกรอบตัวเลขเป็นราศี",
+  "to": "/sectors",
+  "items": [
+   {
+    "src": "gallery/06-g06-sector.jpg",
+    "big": "gallery/big/06-g06-sector.jpg",
+    "cap": "แผนภาพสิบสองช่องของผังไทย แบ่งโดยช่องกลางและเส้นทแยง 45 องศา"
+   }
+  ]
+ },
+ {
+  "chapter": "07",
+  "title": "บทที่ 7: ฟ้าจริงด้วย astronomy-engine",
+  "to": "/real-sky",
+  "items": [
+   {
+    "src": "gallery/07-g07-sky.jpg",
+    "big": "gallery/big/07-g07-sky.jpg",
+    "cap": "การ์ดสรุปผลเทียบ app.js กับ Swiss Ephemeris ด้วย compare.sh บนสามวัน ห่างมากสุด 0.003° คำนวณสิบจุดไม่รวมเกตุ และค่า Lahiri ที่ J2000 คือ 23.857080°"
+   }
+  ]
+ },
+ {
+  "chapter": "08",
+  "title": "บทที่ 8: ความเร็ว แคช และ URL flags",
+  "to": "/speed-cache",
+  "items": [
+   {
+    "src": "gallery/08-g08-speed.jpg",
+    "big": "gallery/big/08-g08-speed.jpg",
+    "cap": "การ์ดสรุปเวลาอ่านบนเว็บจริงจาก capture 0401 ผังเดียวบน WebGPU fp16 ใช้ 36-50 ms บน WebGPU fp32 ใช้ 15-27 ms บน wasm fp16 ใช้ 449-458 ms และหน้า 3 ผังบน WebGPU fp16 ใช้ 129-151 ms"
+   },
+   {
+    "src": "gallery/08-s09-yolox-404.jpg",
+    "big": "gallery/big/08-s09-yolox-404.jpg",
+    "cap": "หน้าเว็บแสดงสถานะ อ่านไม่สำเร็จ: โหลด models/yolox-page.fp16.onnx ไม่ได้ (404) เมื่อเปิดด้วย model=yolox"
+   },
+   {
+    "src": "gallery/08-g08b-session.jpg",
+    "big": "gallery/big/08-g08b-session.jpg",
+    "cap": "แผนภาพสี่ขั้นที่โมเดลมาถึงเบราว์เซอร์ คือ Cache API, fetch ครั้งแรกครั้งเดียว, สร้าง session กับ warm-up บน WebGPU และ wasm เมื่อ WebGPU ใช้ไม่ได้"
+   }
+  ]
+ },
+ {
+  "chapter": "09",
+  "title": "บทที่ 9: รันเองและใส่โมเดลของคุณ",
+  "to": "/run-your-own",
+  "items": [
+   {
+    "src": "gallery/09-g09-run.jpg",
+    "big": "gallery/big/09-g09-run.jpg",
+    "cap": "ขั้นตอนโคลนโค้ด เปิด static server และเปิดหน้าเว็บในเครื่อง"
+   }
+  ]
+ },
+ {
+  "chapter": "10",
+  "title": "บทที่ 10: ทำไมเปิดโค้ด และทำไมเป็น AGPL-3.0",
+  "to": "/open-source-license",
+  "items": [
+   {
+    "src": "gallery/10-g10-release.jpg",
+    "big": "gallery/big/10-g10-release.jpg",
+    "cap": "ตารางเทียบว่าอะไรไปที่รีโปสาธารณะ (โค้ด app.js กับ index.html เป็น AGPL-3.0, โมเดล YOLO11s เป็น AGPL-3.0, vendor/ เป็น MIT ตามเจ้าของ) และอะไรไปที่กลุ่มคอมมูนิตี้เท่านั้น"
+   },
+   {
+    "src": "gallery/10-g10b-agpl.jpg",
+    "big": "gallery/big/10-g10b-agpl.jpg",
+    "cap": "ขั้นตอนเมื่อเอาโค้ดไปแก้แล้วเปิดเป็นเว็บ: แก้โค้ดหรือเปลี่ยนโมเดล เปิดให้คนอื่นใช้ผ่านเครือข่าย ให้ซอร์สแก่ผู้ใช้บริการนั้น และคงประกาศ LICENSE กับใบอนุญาต vendor"
+   }
+  ]
+ },
+ {
+  "chapter": "12",
+  "title": "บทที่ 12: จากหนังสือเก่าสู่เว็บ",
+  "to": "/how-we-got-here",
+  "items": [
+   {
+    "src": "gallery/12-g12-timeline.jpg",
+    "big": "gallery/big/12-g12-timeline.jpg",
+    "cap": "ไทม์ไลน์จากหนังสือเก่าสู่เว็บ: วันที่ 15 ธันวาคม OCR ตำรา 2506, วันที่ 18 ธันวาคม YOLO อ่านผัง 69/69 กับหนังสือ 190 หน้า, วันที่ 21 ธันวาคม 13:27 commit แรกของ rasi-web, 14:34 merge PR #7"
+   }
+  ]
+ }
+]
