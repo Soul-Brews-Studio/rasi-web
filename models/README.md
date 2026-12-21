@@ -10,4 +10,5 @@ Released under AGPL-3.0 only, like the rest of this repo.
 - Architecture: Ultralytics YOLO11s (AGPL-3.0). Weights trained by us on synthetic charts (generated pages + a bank of
   handwritten glyphs cut from the source textbook), then exported to ONNX; fp16 versions keep fp32 inputs/outputs.
 - Test: leave-one-page-out on 6 charts / 69 glyph placements; the final models read all 69.
-- YOLOX-s versions (`yolox-*.onnx`, `?model=yolox`) are being trained and will be added here under the same licence.
+- Only AGPL-3.0 models are published here. `?model=yolox` loads YOLOX-s models (`yolox-page*.onnx`, `yolox-glyph*.onnx`)
+  if you place them in this folder yourself; they are not part of this repo.
