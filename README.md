@@ -44,5 +44,10 @@ The trained models in `models/` are released under AGPL-3.0 only.
 
 ## Credits
 
+- Book: **YOLO อ่านดวงชะตาจากหนังสือเก่า** (190 pages): how these models were trained and tested.
+  Short edition, free: https://drive.google.com/file/d/1qOiRaQeXex7ivaVg3Ga9WTW2p5k7DoCM/view
+  (the full edition is in the Nat Weerawan Subscribers group on Facebook).
+- Post: https://www.facebook.com/photo/?fbid=10178191998360347
+
 - Charts and handwriting: the Thai astrology textbook มหาทักษา, printed in พ.ศ. 2506 (1963). The sample crops and the
   handwritten glyphs used for training come from its pages.
