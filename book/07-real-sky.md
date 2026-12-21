@@ -44,7 +44,7 @@ function positions(when) {          // when = 'YYYY-MM-DD HH:MM' Thai time (+7)
 
 ```js
   const B = {'๑': 'Sun', '๒': 'Moon', '๓': 'Mars', '๔': 'Mercury', '๕': 'Jupiter', '๖': 'Venus', '๗': 'Saturn', '๐': 'Uranus'};
-  const out = {};
+  const out = {}, hk = Math.floor(date.getTime() / 864e5 + 7 / 24) + 2440588 - 1954167;   // hk = horakhun, the สุริยยาตร์ day count of the local date
   for (const [g, body] of Object.entries(B)) out[g] = n360(Astronomy.Ecliptic(Astronomy.GeoVector(body, t, true)).elon - ayan);
 ```
 
@@ -53,7 +53,7 @@ function positions(when) {          // when = 'YYYY-MM-DD HH:MM' Thai time (+7)
 Rahu กับลัคนาไม่ได้มาจาก `GeoVector`
 
 ```js
-  out['๘'] = n360(125.04452 - 1934.136261 * T + 0.0020708 * T * T + T * T * T / 450000 - mean);   // mean node (Rahu)
+  out['๘'] = n360(125.04452 - 1934.136261 * T + 0.0020708 * T * T + T * T * T / 450000 - mean);   out['๙'] = n360(360 - Math.trunc((((hk - 345) % 679 + 679) % 679 + (+m[4] + m[5] / 60) / 24) * 21600 / 679) / 60);   // ๘ mean node (Rahu); ๙ Thai Ketu: its own 679-day cycle, not Rahu + 180°
   const ramc = n360(Astronomy.SiderealTime(t) * 15 + 100.50);
   const asc = Math.atan2(Math.cos(ramc * DEG), -(Math.sin(ramc * DEG) * Math.cos(eps * DEG) + Math.tan(13.75 * DEG) * Math.sin(eps * DEG))) / DEG;
   out['ล'] = n360(asc - ayan);
@@ -63,7 +63,7 @@ Rahu กับลัคนาไม่ได้มาจาก `GeoVector`
 
 Rahu ในโค้ดคือ mean lunar node ลบ `mean` (ไม่ใช่ `ayan`) ส่วนลัคนาคำนวณจาก sidereal time ที่กรุงเทพฯ (ละติจูด 13.75 เหนือ ลองจิจูด 100.50 ตะวันออก) `SiderealTime(t) * 15` เปลี่ยนชั่วโมงเป็นองศา บวก 100.50 ได้ `ramc` แล้วสูตร `atan2` หาองศาที่ขอบฟ้าตะวันออกตัดกับ ecliptic ก่อนลบ `ayan` เหมือนดาวอื่น
 
-ผลลัพธ์มีสิบรายการ คือ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๐ ๘ และ ล ส่วน ๙ (เกตุ) ไม่ถูกคำนวณ เพราะเกตุแบบไทยไม่ใช่จุดตรงข้ามราหู แอปจึงไม่วาดเกตุในวงนอก
+ผลลัพธ์มีสิบเอ็ดรายการ คือ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๐ ๘ ๙ และ ล เกตุ (๙) แบบไทยไม่ใช่จุดตรงข้ามราหู มันมีรอบของตัวเอง 679 วัน แอปนับวันแบบสุริยยาตร์ (หรคุณ `hk` คือเลขวันจูเลียนของวันที่ท้องถิ่นลบ 1954167) แล้วเดินถอยหลังรอบละ 679 วันตามสูตรสุริยยาตร์ ค่านี้ไม่มีจุดบนฟ้าจริงให้เทียบ จึงไม่อยู่ในการเทียบกับ Swiss Ephemeris ข้างล่าง ผังปี 1923 ในหนังสือเขียน ๙ ไว้ที่เมษ สูตรนี้ให้เมษ 10°26'
 
 ## fmt() แปลงองศาเป็นข้อความ
 
@@ -111,11 +111,12 @@ $ node book/tools/run-app.mjs positions '2000-01-01 12:00'
 ๗ เสาร์       16.549°  sign 0
 ๐ มฤตยู      290.938°  sign 9
 ๘ ราหู       101.203°  sign 3
+๙ เกตุ       357.100°  sign 11
 ล ลัคนา      343.053°  sign 11
-(exit 0 · 0.2 s)
+(exit 0 · 0.1 s)
 ```
 
-`sign` คือ `Math.floor(lon / 30)` นับจาก 0 เป็นเมษ อาทิตย์ 256.218° จึงอยู่ sign 8 (ธนู) ลัคนา 343.053° อยู่ sign 11 (มีน) สังเกตว่าไม่มีบรรทัด ๙ ตรงกับที่บอกข้างบน
+`sign` คือ `Math.floor(lon / 30)` นับจาก 0 เป็นเมษ อาทิตย์ 256.218° จึงอยู่ sign 8 (ธนู) ลัคนา 343.053° อยู่ sign 11 (มีน) บรรทัด ๙ เกตุ 357.100° อยู่ sign 11 (มีน) มาจากสูตร 679 วันที่บอกข้างบน ไม่ใช่ตรงข้ามราหู (101.203° + 180° จะเป็น sign 9 มังกร)
 
 ## เทียบกับ Swiss Ephemeris
 

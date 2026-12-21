@@ -193,9 +193,9 @@ function positions(when) {          // when = 'YYYY-MM-DD HH:MM' Thai time (+7)
   const eps = 23.43929111 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600 + deps;
   const mean = J2000_LAHIRI + (5028.796195 * T + 1.1054348 * T * T) / 3600, ayan = mean + dpsi;
   const B = {'๑': 'Sun', '๒': 'Moon', '๓': 'Mars', '๔': 'Mercury', '๕': 'Jupiter', '๖': 'Venus', '๗': 'Saturn', '๐': 'Uranus'};
-  const out = {};
+  const out = {}, hk = Math.floor(date.getTime() / 864e5 + 7 / 24) + 2440588 - 1954167;   // hk = horakhun, the สุริยยาตร์ day count of the local date
   for (const [g, body] of Object.entries(B)) out[g] = n360(Astronomy.Ecliptic(Astronomy.GeoVector(body, t, true)).elon - ayan);
-  out['๘'] = n360(125.04452 - 1934.136261 * T + 0.0020708 * T * T + T * T * T / 450000 - mean);   // mean node (Rahu)
+  out['๘'] = n360(125.04452 - 1934.136261 * T + 0.0020708 * T * T + T * T * T / 450000 - mean);   out['๙'] = n360(360 - Math.trunc((((hk - 345) % 679 + 679) % 679 + (+m[4] + m[5] / 60) / 24) * 21600 / 679) / 60);   // ๘ mean node (Rahu); ๙ Thai Ketu: its own 679-day cycle, not Rahu + 180°
   const ramc = n360(Astronomy.SiderealTime(t) * 15 + 100.50);
   const asc = Math.atan2(Math.cos(ramc * DEG), -(Math.sin(ramc * DEG) * Math.cos(eps * DEG) + Math.tan(13.75 * DEG) * Math.sin(eps * DEG))) / DEG;
   out['ล'] = n360(asc - ayan);
@@ -288,7 +288,7 @@ async function run(img, when, mode, onStep) {
     if (P) {
       const read = {}; for (const [s, gl] of Object.entries(c.signs)) for (const g of gl) read[g] = +s;
       eph = Object.entries(P).map(([g, lon]) => ({glyph: g, name: NAME[g], real: fmt(lon), chart: g in read ? SIGNS[read[g]] : null, same: read[g] === Math.floor(lon / 30)}));
-      agree = [eph.filter(e => e.same).length, eph.length];
+      agree = [eph.filter(e => e.same).length, eph.filter(e => e.chart).length];   // only glyphs the chart shows
     }
     return {n: i + 1, kind, kind_th: KIND_TH[kind], is_chart: c.is_chart, centre: c.centre, centre_conf: c.centre_conf, box, conf: p,
       signs: Object.entries(c.signs).sort((a, b) => a[0] - b[0]).map(([s, gl]) => ({sign: SIGNS[+s], glyphs: [...gl].map(g => ({g, name: NAME[g] || g}))})),

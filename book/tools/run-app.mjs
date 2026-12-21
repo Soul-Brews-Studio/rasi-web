@@ -17,7 +17,7 @@ if (what === 'sector') {
   }
 } else {
   const when = process.argv[3] || '2000-01-01 12:00';
-  const NAME = {'๑':'อาทิตย์','๒':'จันทร์','๓':'อังคาร','๔':'พุธ','๕':'พฤหัสบดี','๖':'ศุกร์','๗':'เสาร์','๘':'ราหู','๐':'มฤตยู','ล':'ลัคนา'};
+  const NAME = {'๑':'อาทิตย์','๒':'จันทร์','๓':'อังคาร','๔':'พุธ','๕':'พฤหัสบดี','๖':'ศุกร์','๗':'เสาร์','๘':'ราหู','๙':'เกตุ','๐':'มฤตยู','ล':'ลัคนา'};
   const P = positions(when);
   console.log(when, 'Bangkok, sidereal Lahiri');
   for (const [g, lon] of Object.entries(P)) console.log(`${g} ${NAME[g].padEnd(9)} ${lon.toFixed(3).padStart(8)}°  sign ${Math.floor(lon / 30)}`);

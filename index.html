@@ -149,7 +149,7 @@ async function go(f) {
   r.charts.forEach((c, i) => {
     const signs = c.signs.map(s => `<tr><td>${esc(s.sign)}</td><td>${s.glyphs.map(g => `${esc(g.g)} ${esc(g.name)}`).join(' · ')}</td></tr>`).join('');
     const eph = c.ephemeris ? `<table><tr><th>ดาว</th><th>ฟ้าจริง (Lahiri)</th><th>ผังเขียน</th><th></th></tr>` +
-      c.ephemeris.map(e => `<tr><td>${esc(e.glyph)} ${esc(e.name)}</td><td>${esc(e.real)}</td><td>${esc(e.chart ?? '-')}</td><td class="${e.same?'ok':'no'}">${e.same?'ราศีตรง':'ต่างราศี'}</td></tr>`).join('') +
+      c.ephemeris.map(e => `<tr><td>${esc(e.glyph)} ${esc(e.name)}</td><td>${esc(e.real)}</td><td>${esc(e.chart ?? '-')}</td><td class="${e.chart == null ? '' : e.same ? 'ok' : 'no'}">${e.chart == null ? 'ไม่มีในผัง' : e.same ? 'ราศีตรง' : 'ต่างราศี'}</td></tr>`).join('') +
       `</table><p class="cap">ตรงกัน ${c.agree[0]}/${c.agree[1]} ราศี · ตำราเก่าคำนวณด้วยสุริยยาตร์ บางดาว (เช่นพุธ) จึงอาจต่างจากฟ้าจริง</p>` : '';
     const warn = c.is_chart ? '' : `<div class="warn">ไม่แน่ใจว่าเป็นผังดวง: หาช่องกลางไม่เจอ (ความมั่นใจ ${c.centre_conf}) หรือเจอตัวเลขน้อยกว่า 3 ตัว ผลด้านล่างอาจผิด</div>`;
     h += `<section class="chart"><h2>ผังที่ ${c.n} · ${esc(c.kind_th)}</h2>
