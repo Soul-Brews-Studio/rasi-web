@@ -49,5 +49,7 @@ The trained models in `models/` are released under AGPL-3.0 only.
   (the full edition is in the Nat Weerawan Subscribers group on Facebook).
 - Post: https://www.facebook.com/photo/?fbid=10178191998360347
 
-- Charts and handwriting: the Thai astrology textbook มหาทักษา, printed in พ.ศ. 2506 (1963). The sample crops and the
+- Charts and handwriting: the book ตำราคัมภีร์มหาทักษาพยากรณ์, printed in พ.ศ. 2506 (1963). The sample crops and the
   handwritten glyphs used for training come from its pages.
+- The scan of that book was shared publicly on Facebook by ศิษฏ์ หนองหงส์ (December 2026), as a Google Drive file:
+  https://drive.google.com/file/d/1pZswTCRdnSLuuQfpSJEZkOmJ1CJi5lId/view. Thank you for sharing it.
