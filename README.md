@@ -36,4 +36,8 @@ URL flags: `?ep=wasm` (no WebGPU), `?fp32` (full-precision models), `?model=yolo
 
 ## License
 
-MIT for the code in this repo (see LICENSE). Third-party files keep their own licenses.
+GNU Affero General Public License v3.0 (AGPL-3.0) for the code in this repo, see LICENSE. If you run a modified
+version as a network service, you must offer its source to the users of that service.
+Third-party files in `vendor/` keep their own licenses (MIT).
+
+The trained models are not published in this repo yet. When they are, they will be released under AGPL-3.0 only.
