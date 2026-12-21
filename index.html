@@ -95,7 +95,10 @@
   <div id="out"></div>
   <footer>โมเดล YOLO สองตัว (ตัวแรกหาผังในหน้า ตัวที่สองอ่านเลขไทยในผัง) อ่านจากภาพเท่านั้น ไม่ได้ทำนายดวง
     · ผังไทย: เมษอยู่กลางด้านบน แล้วนับทวนเข็มนาฬิกา · ๑ อาทิตย์ ๒ จันทร์ ๓ อังคาร ๔ พุธ ๕ พฤหัส ๖ ศุกร์ ๗ เสาร์ ๘ ราหู ๙ เกตุ ๐ มฤตยู ล ลัคนา
-    · ทุกอย่างรันในเบราว์เซอร์นี้ รูปไม่ถูกส่งออกไปไหน · ครั้งแรกโหลดโมเดล ~38 MB แล้วเก็บไว้ในเครื่อง</footer>
+    · ทุกอย่างรันในเบราว์เซอร์นี้ รูปไม่ถูกส่งออกไปไหน · ครั้งแรกโหลดโมเดล ~38 MB แล้วเก็บไว้ในเครื่อง
+    · ที่มา: หนังสือ <a href="https://drive.google.com/file/d/1qOiRaQeXex7ivaVg3Ga9WTW2p5k7DoCM/view" target="_blank" rel="noopener">YOLO อ่านดวงชะตาจากหนังสือเก่า</a> (ฉบับย่อ อ่านฟรี)
+    · <a href="https://www.facebook.com/photo/?fbid=10178191998360347" target="_blank" rel="noopener">โพสต์</a>
+    · <a href="https://github.com/Soul-Brews-Studio/rasi-web" target="_blank" rel="noopener">โค้ด AGPL-3.0</a></footer>
 </main>
 <script src="vendor/ort.min.js"></script>
 <script src="vendor/astronomy.browser.min.js"></script>
@@ -114,7 +117,7 @@ file.onchange = () => file.files[0] && go(file.files[0]);
 drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; f && go(f); });
 document.addEventListener('paste', e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); f && go(f); });
 document.querySelectorAll('.sample').forEach(b => b.onclick = async () => {
-  $('#when').value = b.dataset.when; $('#mode').value = b.dataset.mode;
+  $('#when').value = b.dataset.when || ''; $('#mode').value = b.dataset.mode;
   status.className = ''; status.textContent = 'โหลดรูปตัวอย่าง …';
   const blob = await (await fetch(b.dataset.src)).blob();
   go(new File([blob], b.dataset.src.split('/').pop(), {type: blob.type}));

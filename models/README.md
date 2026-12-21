@@ -1,9 +1,13 @@
 # models
 
-The ONNX models are not in git yet.
+Released under AGPL-3.0 only, like the rest of this repo.
 
-- The trained models (YOLOX-s page + glyph detectors, weights trained by us) are kept private for now.
-  When they are published, it will be under AGPL-3.0 only.
-- The older YOLO11 models (`page*.onnx`, `glyph*.onnx`) were trained with Ultralytics YOLO11, which is AGPL-3.0 and
-  says that covers trained weights, so they are NOT committed here. `?model=yolo11` only works where those files are
-  placed locally.
+| file | what | input |
+|---|---|---|
+| `page.onnx` / `page.fp16.onnx` | page detector: finds each chart circle on a page (1 class) | 1x3x1024x1024 |
+| `glyph.onnx` / `glyph.fp16.onnx` | glyph detector: Thai digits ๐-๙, ล and the centre square (12 classes) | 1x3x640x640 |
+
+- Architecture: Ultralytics YOLO11s (AGPL-3.0). Weights trained by us on synthetic charts (generated pages + a bank of
+  handwritten glyphs cut from the source textbook), then exported to ONNX; fp16 versions keep fp32 inputs/outputs.
+- Test: leave-one-page-out on 6 charts / 69 glyph placements; the final models read all 69.
+- YOLOX-s versions (`yolox-*.onnx`, `?model=yolox`) are being trained and will be added here under the same licence.

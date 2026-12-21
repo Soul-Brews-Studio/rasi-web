@@ -15,7 +15,7 @@ Any static file server, served over HTTPS or on localhost (WebGPU and the model 
 python3 -m http.server 8971 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8971/. The models go in `models/` (see `models/README.md`).
+Then open http://127.0.0.1:8971/. Models are in `models/` (AGPL-3.0, see `models/README.md`).
 
 URL flags: `?ep=wasm` (no WebGPU), `?fp32` (full-precision models), `?model=yolox|yolo11`.
 
@@ -40,4 +40,14 @@ GNU Affero General Public License v3.0 (AGPL-3.0) for the code in this repo, see
 version as a network service, you must offer its source to the users of that service.
 Third-party files in `vendor/` keep their own licenses (MIT).
 
-The trained models are not published in this repo yet. When they are, they will be released under AGPL-3.0 only.
+The trained models in `models/` are released under AGPL-3.0 only.
+
+## Credits
+
+- Book: **YOLO อ่านดวงชะตาจากหนังสือเก่า** (190 pages): how these models were trained and tested.
+  Short edition, free: https://drive.google.com/file/d/1qOiRaQeXex7ivaVg3Ga9WTW2p5k7DoCM/view
+  (the full edition is in the Nat Weerawan Subscribers group on Facebook).
+- Post: https://www.facebook.com/photo/?fbid=10178191998360347
+
+- Charts and handwriting: the Thai astrology textbook มหาทักษา, printed in พ.ศ. 2506 (1963). The sample crops and the
+  handwritten glyphs used for training come from its pages.
