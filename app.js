@@ -1,5 +1,5 @@
 // rasi in the browser: two detectors (ONNX) + chart geometry + ephemeris + wheel. No server code.
-// Default models: YOLOX-s (Apache-2.0, Megvii-BaseDetection/YOLOX), weights trained by us. ?model=yolo11 = the older Ultralytics YOLO11 models.
+// Default models: Ultralytics YOLO11s (AGPL-3.0), weights trained by us. ?model=yolox loads YOLOX-s files you place in models/ yourself (not in this repo).
 // Port of scripts/decode.py, gen.sector, ephem.py and render.py.
 'use strict';
 ort.env.wasm.numThreads = 1;               // threads need cross-origin isolation; one thread works on any static host
@@ -20,7 +20,7 @@ const Q = new URLSearchParams(location.search);
 const PREC = Q.get('fp32') !== null ? '' : '.fp16';          // ?fp32 = full-precision models (for comparison)
 const WANT = Q.get('ep') || (navigator.gpu ? 'webgpu' : 'wasm'); // ?ep=wasm forces the CPU path
 const CACHE = 'rasi-models-v1';
-const MODEL = Q.get('model') === 'yolox' ? 'yolox' : 'yolo11';  // YOLOX default after its models pass 69/69 (lead, 13:25)
+const MODEL = Q.get('model') === 'yolox' ? 'yolox' : 'yolo11';  // public default: YOLO11 (AGPL-3.0); yolox only on request
 const FILE = MODEL === 'yolox' ? {page: 'yolox-page', glyph: 'yolox-glyph'} : {page: 'page', glyph: 'glyph'};
 if (Q.get('page')) FILE.page = Q.get('page');      // test hooks: ?page=<stem>&glyph=<stem> load models/<stem>[.fp16].onnx
 if (Q.get('glyph')) FILE.glyph = Q.get('glyph');

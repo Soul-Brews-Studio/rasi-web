@@ -1,0 +1,9 @@
+$ gh pr list --state all -R Soul-Brews-Studio/rasi-web --json number,title,mergedAt --jq 'sort_by(.number)[] | "#\(.number) \(.mergedAt) \(.title)"'
+#1 2026-12-21T06:41:00Z License: AGPL-3.0 for code; models private, AGPL-only later
+#2 2026-12-21T07:20:47Z Demo: YOLO11 models (AGPL), crop samples, credits
+#3 2026-12-21T07:22:30Z Credit the shared scan of ตำราคัมภีร์มหาทักษาพยากรณ์
+#4 2026-12-21T07:28:05Z models/README: only AGPL-3.0 models are published here
+#5 2026-12-21T07:29:28Z Add .nojekyll for GitHub Pages
+#6 2026-12-21T07:30:59Z README: demo link + screenshot
+#7 2026-12-21T07:34:53Z Multi-chart demo: README image + sample button
+(exit 0 · 0.8 s)

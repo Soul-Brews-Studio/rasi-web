@@ -1,0 +1,16 @@
+$ ego-browser nodejs < book/tools/measure.js
+(default) | คนตัวอย่าง | runs 38, 36, 46 ms | YOLO11s · webgpu · fp16
+(default) | ผังลายมือจากตำรา | runs 45, 48, 50 ms | YOLO11s · webgpu · fp16
+(default) | ผังนวางศ์ | runs 43, 45, 37 ms | YOLO11s · webgpu · fp16
+(default) | หน้าที่มี 3 ผัง | runs 151, 129, 139 ms | YOLO11s · webgpu · fp16
+?ep=wasm | คนตัวอย่าง | runs 454, 450, 449 ms | YOLO11s · wasm · fp16
+?ep=wasm | ผังลายมือจากตำรา | runs 451, 458, 455 ms | YOLO11s · wasm · fp16
+?ep=wasm | ผังนวางศ์ | runs 456, 457, 453 ms | YOLO11s · wasm · fp16
+?ep=wasm | หน้าที่มี 3 ผัง | runs 2518, 2527, 2459 ms | YOLO11s · wasm · fp16
+?fp32 | คนตัวอย่าง | runs 22, 17, 15 ms | YOLO11s · webgpu · fp32
+?fp32 | ผังลายมือจากตำรา | runs 25, 19, 22 ms | YOLO11s · webgpu · fp32
+?fp32 | ผังนวางศ์ | runs 27, 23, 20 ms | YOLO11s · webgpu · fp32
+?fp32 | หน้าที่มี 3 ผัง | runs 88, 76, 75 ms | YOLO11s · webgpu · fp32
+Cache API rasi-models-v1: /rasi-web/models/page.fp16.onnx  /rasi-web/models/glyph.fp16.onnx  /rasi-web/models/page.onnx  /rasi-web/models/glyph.onnx
+[19 "rasi-web book captures" ready: p1 "อ่านผังดวงจากรูป · rasi"]
+(exit 0 · 29.9 s)
