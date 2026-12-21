@@ -4,6 +4,12 @@
 
 ![rasi-web reading a handwritten chart from a 1963 textbook: detected glyphs with confidence, the zodiac wheel, and the sign table](docs/demo.jpg)
 
+Many charts on one page: the page detector finds each chart, then each one is read on its own
+(3 charts in 143 ms, WebGPU fp16). The test page is the three sample charts laid out together
+(`samples/make-multi-page.py`), so it carries no other book content.
+
+![rasi-web finding three charts on one page, each boxed in orange](docs/demo-multi.jpg)
+
 
 Read a Thai horoscope chart (ผังดวง) from a photo, entirely in the browser: no server, no upload.
 
