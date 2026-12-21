@@ -9,5 +9,6 @@ $ node book/tools/run-app.mjs positions '2000-01-01 12:00'
 ๗ เสาร์       16.549°  sign 0
 ๐ มฤตยู      290.938°  sign 9
 ๘ ราหู       101.203°  sign 3
+๙ เกตุ       357.100°  sign 11
 ล ลัคนา      343.053°  sign 11
-(exit 0 · 0.2 s)
+(exit 0 · 0.1 s)
