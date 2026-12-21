@@ -1,5 +1,10 @@
 # rasi-web
 
+**Demo: https://soul-brews-studio.github.io/rasi-web/** (WebGPU, falls back to WebAssembly)
+
+![rasi-web reading a handwritten chart from a 1963 textbook: detected glyphs with confidence, the zodiac wheel, and the sign table](docs/demo.jpg)
+
+
 Read a Thai horoscope chart (ผังดวง) from a photo, entirely in the browser: no server, no upload.
 
 - Drop a page or a single chart; a page detector finds the charts, a glyph detector reads the Thai digits
